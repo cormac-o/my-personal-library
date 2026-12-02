@@ -16,8 +16,6 @@ export class MediaForm {
 
   mediaForm: any;
 
-
-
   ngOnInit(){
     this.mediaForm=this.formBuilder.group({
     title: ['', Validators.required],
@@ -27,6 +25,6 @@ export class MediaForm {
   }
 
   onSubmit(){
-    console.log("Form Submission Received");
+    console.log("Form Submission Received: ", this.mediaForm.value);
   }
 }
