@@ -5,6 +5,7 @@ from database import db
 import uuid
 
 from .books import create_book, get_book_by_media_id
+from .movies import create_movie, get_movie_by_media_id
 
 @media_bp.route('/api/v1.0/media', methods=['POST'])
 def create_media():
@@ -37,7 +38,7 @@ def create_media():
             return create_book(media_id, data)
         case 'movie':
             # Implement movie creation logic here
-            return make_response(jsonify({'message': 'Movie creation not implemented yet'}), 501)
+            return create_movie(media_id, data)
         case _:
             return make_response(jsonify({'message': 'Unsupported media type'}), 400)
 
@@ -73,7 +74,7 @@ def get_media_by_id(media_id):
             return get_book_by_media_id(media_id)
         case 'movie':
             # Implement movie creation logic here
-            return make_response(jsonify({'message': 'Movie creation not implemented yet'}), 501)
+            return get_movie_by_media_id(media_id)
         case _:
             return make_response(jsonify({'message': 'Unsupported media type'}), 400)
 
