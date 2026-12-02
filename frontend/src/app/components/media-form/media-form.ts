@@ -22,9 +22,32 @@ export class MediaForm {
     year: ['', Validators.required],
     media_type: ['', Validators.required],
     });
+
+    this.mediaForm.get('media_type')?.valueChanges.subscribe((type: string) => {
+      this.trackMediaTypeForm(type);
+    })
   }
 
   onSubmit(){
     console.log("Form Submission Received: ", this.mediaForm.value);
+  }
+
+  trackMediaTypeForm(type: any){
+    ['author', 'director'].forEach(control => {
+      if(this.mediaForm.contains(control)){
+        this.mediaForm.removeControl(control);
+      }
+    });
+
+    switch(type){
+      case 'book':
+        this.mediaForm.addControl(
+          'author', this.formBuilder.control('', Validators.required));
+        break;
+      case 'movie':
+        this.mediaForm.addControl(
+          'director', this.formBuilder.control('', Validators.required));
+        break;
+    }
   }
 }
