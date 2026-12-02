@@ -19,7 +19,11 @@ export class MediaForm {
 
 
   ngOnInit(){
-    this.mediaForm=this.formBuilder.group({});
+    this.mediaForm=this.formBuilder.group({
+    title: ['', Validators.required],
+    year: ['', Validators.required],
+    media_type: ['', Validators.required],
+    });
   }
 
   onSubmit(){
