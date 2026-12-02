@@ -1,1 +1,15 @@
-<p>movies works!</p>
+<h1 class="text-3xl font-bold mb-6">Movies</h1>
+
+<p>Length: {{ movies_list().length }}</p>
+
+<div class="grid gap-4 p-6">
+  @for (movie of movies_list(); track movie.media_id) {
+    
+    <div class="p-4 border rounded-lg shadow" [routerLink]="['/movies', movie.media_id]">
+      <h3 class="text-xl font-bold">{{ movie.title }}</h3>
+      <p>Author: {{ movie.director }}</p>
+      <p>Year: {{ movie.year }}</p>
+      <a (click)="goToMovie(movie.media_id)" class="text-blue-500 hover:text-blue-700">More info -></a>
+    </div>
+  }
+</div>

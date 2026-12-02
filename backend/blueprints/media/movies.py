@@ -23,7 +23,7 @@ def create_movie(media_id, data):
 
     movie_id = row[0]
 
-    return make_response(jsonify({'message': 'Movie created successfully', 'movie': movie}), 201)
+    return make_response(jsonify({'message': 'Movie created successfully', 'movie': movie_id}), 201)
 
 @media_bp.route('/api/v1.0/media/movies/<string:media_id>', methods=['GET'])
 def get_movie_by_media_id(media_id):
