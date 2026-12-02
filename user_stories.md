@@ -24,7 +24,7 @@ NEXT STEPS
 I've created View All Books, and View One Book
 
 Next:
-- Create Book
+- Create Media(Logic for Book)
 - Delete Book
 - Update Book
 
