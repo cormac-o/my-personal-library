@@ -1,0 +1,9 @@
+<h1 class="text-3xl font-bold mb-6">{{ this.movie_info().title }}</h1>
+
+<a href="/movies" class="text-blue-500 hover:underline">Back to Movies</a>
+
+<div class="p-4 border rounded-lg shadow">
+    <h3 class="text-xl font-bold">{{ this.movie_info().title }}</h3>
+    <p>Author: {{ this.movie_info().director }}</p>
+    <p>Year: {{ this.movie_info().year }}</p>
+</div>

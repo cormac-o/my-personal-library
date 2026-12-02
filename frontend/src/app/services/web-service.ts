@@ -34,4 +34,11 @@ export class WebService {
             params: { page, limit:this.pageSize }
         });
     }
+    
+    getOneMovie(id: any) {
+        // http://localhost:5000/api/v1.0/media/movies/<id>
+        return this.http.get<any>(
+            'http://localhost:5000/api/v1.0/media/movies/' + id
+        );
+    }
 }
