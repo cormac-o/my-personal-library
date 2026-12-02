@@ -9,7 +9,7 @@ export class WebService {
 
     constructor(private http: HttpClient) {}
 
-    pageSize = 10;
+    pageSize = 20;
 
     //Books Endpoints
     getBooks(page: number) {
@@ -26,5 +26,9 @@ export class WebService {
         return this.http.get<any>(
             'http://localhost:5000/api/v1.0/media/books/' + id
         );
+    }
+
+    createMedia(media: any){
+        return this.http.post('http://localhost:5000/api/v1.0/media', media, { observe: 'response' });
     }
 }

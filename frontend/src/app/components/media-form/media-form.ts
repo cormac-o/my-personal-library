@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import { WebService } from '../../services/web-service';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule],
@@ -10,7 +11,9 @@ import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 })
 export class MediaForm {
 
-  constructor(private formBuilder: FormBuilder,){
+  constructor(private formBuilder: FormBuilder,
+    private webService: WebService
+  ){
 
   }
 
@@ -30,6 +33,10 @@ export class MediaForm {
 
   onSubmit(){
     console.log("Form Submission Received: ", this.mediaForm.value);
+
+    this.webService.createMedia(this.mediaForm.value).subscribe((response: any) => {
+      console.log('Media Created: ', response);
+    });
   }
 
   trackMediaTypeForm(type: any){
