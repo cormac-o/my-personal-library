@@ -1,0 +1,52 @@
+create table users (
+	user_id uuid primary key,
+	username text not null unique,
+	passhash text not null,
+	email text not null unique
+);
+
+create table media  (
+	media_id uuid primary key,
+	title text not null,
+	type text not null,
+	year text default '0000'
+);
+
+create table user_media(
+	user_media_id uuid primary key,
+	user_id uuid references users(user_id) ON DELETE CASCADE,
+	media_id uuid references media(media_id) ON DELETE CASCADE,
+	status text default 'not started',
+	rating int default 0,
+	date_started date default current_date,
+	times_completed int default 0
+);
+
+create table notes(
+	note_id uuid primary key,
+	user_media_id uuid references user_media(user_media_id) ON DELETE CASCADE,
+	body text not null,
+	rating int default 0
+);
+
+create table books(
+	book_id uuid primary key,
+	media_id uuid references media(media_id) ON DELETE CASCADE,
+	author text not null default 'unknown'
+);
+
+create table movies(
+	movie_id uuid primary key,
+	media_id uuid references media(media_id) ON DELETE CASCADE,
+	director text not null default 'unknown'
+);
+
+create table refresh_tokens(
+	token_id uuid primary key,
+	user_id uuid not null references users(user_id) ON DELETE CASCADE,
+	refresh_token text not null unique,
+	issued_at timestamptz not null default now(),
+	expires_at timestamptz not null,
+	revoked Boolean not null default false
+);
+
