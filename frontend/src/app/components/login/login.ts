@@ -29,6 +29,7 @@ export class Login {
     this.AuthService.login(this.loginForm.value.username,
       this.loginForm.value.password).subscribe((response: any) => {
       if(response.status === 200) {
+        console.log(response.body.access_token);
         this.AuthService.setAccessToken(response.body.access_token);
       }
     });

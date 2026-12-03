@@ -84,7 +84,7 @@ def get_media_by_id(media_id):
 
 @media_bp.route('/api/v1.0/media/<media_id>', methods=['DELETE'])
 @token_required #Only logged-in users delete (for now) this will test access_tokens, refresh_tokens
-def delete_media_by_id(media_id):
+def delete_media_by_id(user_id, media_id):
 
     result = db.session.execute(text("DELETE FROM media WHERE media_id = :media_id;"),
     {'media_id': media_id})

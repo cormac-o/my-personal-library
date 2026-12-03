@@ -1,13 +1,17 @@
 import { Injectable} from '@angular/core';
 
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+import { AuthService } from './auth-service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class WebService {
 
-    constructor(private http: HttpClient) {}
+    constructor(private http: HttpClient,
+        private authService: AuthService
+    ) {}
 
     pageSize = 20;
 
@@ -44,8 +48,16 @@ export class WebService {
     }
 
     deleteMedia(mediaId: any) {
+
+        const headers = new HttpHeaders({
+            'x-access-token': this.authService.getAccessToken() || ''
+        })
+
+        console.log('Deleting Media with headers: ', headers);
+
         return this.http.delete<any>(
-            'http://localhost:5000/api/v1.0/media/' + mediaId, { observe: 'response' }
+            'http://localhost:5000/api/v1.0/media/' + mediaId,
+            { headers, observe: 'response' }
         );
     }
 }
