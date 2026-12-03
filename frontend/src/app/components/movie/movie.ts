@@ -16,6 +16,7 @@ export class Movie {
   constructor(
     private route: ActivatedRoute,
     private webService: WebService,
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -31,5 +32,17 @@ export class Movie {
       this.movie_info.set(response);
       console.log('movie Info: ', this.movie_info());
     });
+  }
+
+  deleteMovie(){
+    console.log('Deleting Movie: ', this.movie_info().media_id);
+
+    this.webService.deleteMedia(this.movie_info().media_id).subscribe((response: any) => {
+      console.log('Delete Status: ', response.message);
+      if(response.status === 200){
+        alert('Movie Deleted Successfully');
+        this.router.navigate(['/movies']);
+      }
+    })
   }
 }

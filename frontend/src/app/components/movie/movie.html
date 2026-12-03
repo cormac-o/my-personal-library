@@ -7,3 +7,7 @@
     <p>Author: {{ this.movie_info().director }}</p>
     <p>Year: {{ this.movie_info().year }}</p>
 </div>
+
+<div class="p-4 border rounded-lg shadow">
+    <button class="btn-danger" (click)="this.deleteMovie()">DELETE</button>
+</div>
