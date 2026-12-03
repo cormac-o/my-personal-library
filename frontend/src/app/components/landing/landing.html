@@ -11,24 +11,9 @@
     </p>
 
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <button
-        [routerLink]="['/books']"
-        class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 text-white font-medium rounded-xl shadow-lg transition-all duration-200"
-      >
-        Books
-      </button>
-
-      <button
-        class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl shadow-lg transition-all duration-200"
-      >
-        Button Two
-      </button>
-
-      <button
-        class="px-6 py-3 border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white font-medium rounded-xl transition-all duration-200"
-      >
-        Button Three
-      </button>
+      <button [routerLink]="['/books']" class="btn">Books</button>
+      <button [routerLink]="['/movies']" class="btn-danger">Movies</button>
+      <button class="btn">Button Three</button>
     </div>
   </div>
 </div>
