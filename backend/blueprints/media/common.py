@@ -1,4 +1,6 @@
 from flask import jsonify, make_response, request
+
+from decorators import token_required
 from . import media_bp
 from sqlalchemy import text
 from database import db
@@ -81,6 +83,7 @@ def get_media_by_id(media_id):
     return make_response(jsonify(media_item), 200)
 
 @media_bp.route('/api/v1.0/media/<media_id>', methods=['DELETE'])
+@token_required #Only logged-in users delete (for now) this will test access_tokens, refresh_tokens
 def delete_media_by_id(media_id):
 
     result = db.session.execute(text("DELETE FROM media WHERE media_id = :media_id;"),
