@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule],
@@ -10,7 +11,8 @@ import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 })
 export class Login {
 
-  constructor(private formBuilder: FormBuilder){}
+  constructor(private formBuilder: FormBuilder,
+    private AuthService: AuthService){}
 
   loginForm: any;
 
@@ -24,6 +26,10 @@ export class Login {
 
   onSubmit(){
     console.log("Form Submission Received: ", this.loginForm.value);
+    this.AuthService.login(this.loginForm.value.username,
+      this.loginForm.value.password).subscribe((response: any) => {
+      console.log("Login Response: ", response);  
+    });
   }
 
 }
