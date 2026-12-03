@@ -79,3 +79,16 @@ def get_media_by_id(media_id):
             return make_response(jsonify({'message': 'Unsupported media type'}), 400)
 
     return make_response(jsonify(media_item), 200)
+
+@media_bp.route('/api/v1.0/media/<media_id>', methods=['DELETE'])
+def delete_media_by_id(media_id):
+
+    result = db.session.execute(text("DELETE FROM media WHERE media_id = :media_id;"),
+    {'media_id': media_id})
+
+    db.session.commit()
+
+    if result.rowcount == 0:
+        return make_response(jsonify({"message": "Media not found"}), 404)
+
+    return make_response(jsonify({"message": "Media deleted"}), 200)
