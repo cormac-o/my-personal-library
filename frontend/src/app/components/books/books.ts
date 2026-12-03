@@ -17,7 +17,8 @@ export class Books {
 
   page: number = 1;
 
-  constructor(private webService: WebService) {}
+  constructor(private webService: WebService
+  ) {}
 
   ngOnInit(){
     this.loadBooks();

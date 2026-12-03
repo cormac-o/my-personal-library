@@ -16,6 +16,7 @@ export class Book {
   constructor(
     private route: ActivatedRoute,
     private webService: WebService,
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -35,5 +36,13 @@ export class Book {
 
   deleteBook(){
     console.log('Deleting Book: ', this.book_info().media_id);
+
+    this.webService.deleteMedia(this.book_info().media_id).subscribe((response: any) => {
+      console.log('Delete Status: ', response.message);
+      if(response.status === 200){
+        alert('Book Deleted Successfully');
+        this.router.navigate(['/books']);
+      }
+    })
   }
 }
