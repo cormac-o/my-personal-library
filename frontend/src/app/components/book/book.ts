@@ -32,4 +32,8 @@ export class Book {
       console.log('Book Info: ', this.book_info());
     });
   }
+
+  deleteBook(){
+    console.log('Deleting Book: ', this.book_info().media_id);
+  }
 }

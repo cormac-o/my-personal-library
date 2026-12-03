@@ -7,3 +7,7 @@
     <p>Author: {{ this.book_info().author }}</p>
     <p>Year: {{ this.book_info().year }}</p>
 </div>
+
+<div class="p-4 border rounded-lg shadow">
+    <button class="btn-danger" (click)="this.deleteBook()">DELETE</button>
+</div>
