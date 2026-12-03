@@ -3,7 +3,8 @@
 <div class="min-h-screen flex items-center justify-center bg-slate-950 px-6">
   <div>
     <div>
-        <form class="w-full max-w-lg" [formGroup]="mediaForm" (ngSubmit) = "onSubmit()">
+        <form class="w-full max-w-lg"
+        [formGroup]="mediaForm" (ngSubmit) = "onSubmit()">
                 <div class="flex flex-wrap -mx-3 mb-6">
                     <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
                         <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-first-name">
@@ -48,7 +49,7 @@
                     </div>
                 </div>
                 }
-            <button onSubmit="onSubmit()" type="submit" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl shadow-lg transition-all duration-200">
+            <button type="submit" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl shadow-lg transition-all duration-200">
                 Create New
             </button>
         </form>
