@@ -5,7 +5,7 @@ import bcrypt
 import re
 import uuid
 import jwt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from decorators import token_required
 
 auth_bp = Blueprint('auth', __name__)
@@ -39,7 +39,7 @@ def login():
         access_token = jwt.encode(
             {
                 'user_id': str(user.user_id),
-                'exp': datetime.utcnow() + timedelta(hours=1)  # Token expires in 1 hour
+                'exp': datetime.now(timezone.utc) + timedelta(minutes=10)  # Token expires in 10 minutes
             },
             current_app.config['SECRET_KEY'],
             algorithm='HS256'
