@@ -1,5 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-landing',
@@ -10,4 +11,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Landing {
 
+  constructor(
+    private authService: AuthService
+  ){}
 }

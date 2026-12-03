@@ -1,6 +1,6 @@
-import { Injectable} from '@angular/core';
+import { Injectable, signal} from '@angular/core';
 
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -9,11 +9,28 @@ export class AuthService {
 
     constructor(private http: HttpClient) {}
 
+    private accessToken: string | null = null;
+    authenticated = signal(false);
+
     //Login
     login(username: string, password:string){
         return this.http.post(
             'http://localhost:5000/api/v1.0/login',
             { username, password }, { observe: 'response' }
         )
+    }
+
+    logout(){
+        this.accessToken = null;
+        this.authenticated.set(false);
+    }
+
+    setAccessToken(token: string){
+        this.accessToken = token;
+        this.authenticated.set(true);
+    }
+
+    getAccessToken(){
+        return this.accessToken;
     }
 }

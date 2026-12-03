@@ -1,15 +1,20 @@
 <div class="min-h-screen flex items-center justify-center bg-slate-950 px-6">
   <div class="text-center">
-    <h1
-      class="text-5xl md:text-7xl font-extrabold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-8"
-    >
+    <h1 class="text-5xl md:text-7xl font-extrabold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-8">
       My Personal Media Library
     </h1>
-
     <p class="text-slate-400 text-lg mb-10">
       Build something amazing with Angular & Tailwind CSS
     </p>
-
+    @if(this.authService.authenticated()) {
+    <p class="text-slate-400 text-lg mb-10">
+      You are Currently Logged in!
+    </p>
+    } @else {
+    <p class="text-slate-400 text-lg mb-10">
+      You are Currently Logged out!
+    </p>
+    }
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <button [routerLink]="['/books']" class="btn">Books</button>
       <button [routerLink]="['/movies']" class="btn-danger">Movies</button>

@@ -28,7 +28,9 @@ export class Login {
     console.log("Form Submission Received: ", this.loginForm.value);
     this.AuthService.login(this.loginForm.value.username,
       this.loginForm.value.password).subscribe((response: any) => {
-      console.log("Login Response: ", response);  
+      if(response.status === 200) {
+        this.AuthService.setAccessToken(response.body.access_token);
+      }
     });
   }
 
