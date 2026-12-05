@@ -30,30 +30,34 @@ def login():
         user = db.session.execute(text("SELECT * FROM users WHERE username = :username;"), {'username': username}).fetchone()
 
     if not user:
-        return make_response(jsonify({'message': 'User not found'}), 401)
+        return make_response(jsonify({'message': 'Invalid Credentials'}), 401)
 
     #Check if password is correct.
     if bcrypt.checkpw(password.encode('utf-8'), user.passhash.encode('utf-8')):
 
-        #Here's where token generation happens. For now, we'll just return a success message.
-        access_token = jwt.encode(
-            {
-                'user_id': str(user.user_id),
-                'exp': datetime.now(timezone.utc) + timedelta(minutes=10)  # Token expires in 10 minutes
-            },
-            current_app.config['SECRET_KEY'],
-            algorithm='HS256'
-        )
+        #Token Generation - Created Helper Function.
+        access_token = createToken(user.user_id, 'access')
+        refresh_token = createToken(user.user_id, 'refresh')
 
         return make_response(jsonify({
             'message': 'Login successful',
-            'access_token': access_token
+            'access_token': access_token,
+            'refresh_token': refresh_token
         }), 200)
     else:
-        return make_response(jsonify({'message': 'Wrong password'}), 401)
+        return make_response(jsonify({'message': 'Invalid Credentials'}), 401)
 
-def createRefreshToken():
-    return make_response(jsonify({'message': 'NOT IMPLEMENTED YET'}), 501)
+def createToken(userId, type):
+    token = jwt.encode(
+        {
+            'user_id': str(userId),
+            'type': type,
+            'exp': datetime.now(timezone.utc) + timedelta(days=7)  # Refresh token expires in 7 days
+        },
+        current_app.config['SECRET_KEY'],
+        algorithm='HS256'
+    )
+    return token
 
 @auth_bp.route('/api/v1.0/auth/refresh', methods=['POST'])
 def refreshToken():
