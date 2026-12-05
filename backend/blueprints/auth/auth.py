@@ -52,6 +52,13 @@ def login():
     else:
         return make_response(jsonify({'message': 'Wrong password'}), 401)
 
+def createRefreshToken():
+    return make_response(jsonify({'message': 'NOT IMPLEMENTED YET'}), 501)
+
+@auth_bp.route('/api/v1.0/auth/refresh', methods=['POST'])
+def refreshToken():
+    return make_response(jsonify({'message': 'NOT IMPLEMENTED YET'}), 501)
+
 @auth_bp.route('/api/v1.0/logout', methods=['POST'])
 @token_required
 def logout(user_id):
