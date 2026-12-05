@@ -47,16 +47,15 @@ def login():
         token_id = str(uuid.uuid4())
 
         db.session.execute(text(
-            "INSERT INTO refresh_tokens(token_id, user_id, refresh_token, issued_at, expired_at, revoked)"
-            "VALUES(:token_id, :user_id, :refresh_token, :issued_at, :expired_at, :revoked)"), {
+            "INSERT INTO refresh_tokens(token_id, user_id, refresh_token, issued_at, expires_at, revoked)"
+            "VALUES(:token_id, :user_id, :refresh_token, :issued_at, :expires_at, :revoked)"), {
                 'token_id': token_id,
                 'user_id': user.user_id,
                 'refresh_token': refresh_token,
                 'issued_at': now,
-                'expired_at': refresh_expires,
+                'expires_at': refresh_expires,
                 'revoked': False
             }
-            #"DELETE FROM refresh_tokens WHERE user_id = :uid;"), {'uid': user.user_id}
         )
         db.session.commit()
 
