@@ -36,8 +36,29 @@ def login():
     if bcrypt.checkpw(password.encode('utf-8'), user.passhash.encode('utf-8')):
 
         #Token Generation - Created Helper Function.
-        access_token = createToken(user.user_id, 'access')
-        refresh_token = createToken(user.user_id, 'refresh')
+
+        now = datetime.now(timezone.utc)
+        access_expires = now + timedelta(minutes=15)
+        access_token = createToken(user.user_id, 'access', access_expires)
+
+        refresh_expires = now + timedelta(days=7)
+        refresh_token = createToken(user.user_id, 'refresh', refresh_expires)
+
+        token_id = str(uuid.uuid4())
+
+        db.session.execute(text(
+            "INSERT INTO refresh_tokens(token_id, user_id, refresh_token, issued_at, expired_at, revoked)"
+            "VALUES(:token_id, :user_id, :refresh_token, :issued_at, :expired_at, :revoked)"), {
+                'token_id': token_id,
+                'user_id': user.user_id,
+                'refresh_token': refresh_token,
+                'issued_at': now,
+                'expired_at': refresh_expires,
+                'revoked': False
+            }
+            #"DELETE FROM refresh_tokens WHERE user_id = :uid;"), {'uid': user.user_id}
+        )
+        db.session.commit()
 
         return make_response(jsonify({
             'message': 'Login successful',
@@ -47,12 +68,13 @@ def login():
     else:
         return make_response(jsonify({'message': 'Invalid Credentials'}), 401)
 
-def createToken(userId, type):
+def createToken(userId, tokenType, expires):
+
     token = jwt.encode(
         {
             'user_id': str(userId),
-            'type': type,
-            'exp': datetime.now(timezone.utc) + timedelta(days=7)  # Refresh token expires in 7 days
+            'type': tokenType,
+            'exp': expires
         },
         current_app.config['SECRET_KEY'],
         algorithm='HS256'
