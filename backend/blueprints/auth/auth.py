@@ -82,7 +82,38 @@ def createToken(userId, tokenType, expires):
 
 @auth_bp.route('/api/v1.0/auth/refresh', methods=['POST'])
 def refreshToken():
-    return make_response(jsonify({'message': 'NOT IMPLEMENTED YET'}), 501)
+
+    refresh_token = request.cookies.get('refresh_token')  # Get the refresh token from cookies
+
+    if not refresh_token:
+        return make_response(jsonify({'message': 'Missing Token'}), 401)
+
+    payload = jwt.decode(
+        refresh_token,
+        current_app.config['SECRET_KEY'],
+        algorithms=['HS256']
+    )
+
+    if payload['type'] != 'refresh':
+        return make_response(jsonify({'message': 'Invalid Token Type'}), 401)
+
+    result = db.session.execute(text(
+        "SELECT * " \
+        "FROM refresh_tokens " \
+        "WHERE refresh_token = :refresh_token " \
+        "AND revoked = FALSE"
+    ), {'refresh_token': refresh_token}).fetchone()
+
+    if not result:
+        return make_response(jsonify({'message': 'Invalid Token'}), 401)
+
+    expires = datetime.now(timezone.utc) + timedelta(minutes=15)
+    access_token = createToken(result.user_id, 'access', expires)
+
+    return make_response(jsonify({
+        'message': 'Token Generated Successfully',
+        'access_token': access_token,
+    }), 200)
 
 @auth_bp.route('/api/v1.0/logout', methods=['POST'])
 @token_required
