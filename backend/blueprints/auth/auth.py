@@ -38,10 +38,10 @@ def login():
         #Token Generation - Created Helper Function.
 
         now = datetime.now(timezone.utc)
-        access_expires = now + timedelta(seconds=15)
+        access_expires = now + timedelta(minutes=10)
         access_token = createToken(user.user_id, 'access', access_expires)
 
-        refresh_expires = now + timedelta(minutes=10)
+        refresh_expires = now + timedelta(days=10)
         refresh_token = createToken(user.user_id, 'refresh', refresh_expires)
 
         token_id = str(uuid.uuid4())

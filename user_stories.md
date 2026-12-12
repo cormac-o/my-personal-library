@@ -37,3 +37,27 @@ Then:
 - Validation and Error Handling
 - Clean up UI
 - Create Migration Files for Database and Test Data
+
+
+============================
+NEXT STEPS - 12/12/26
+============================
+I've got these features implemented:
+- Rough Navigation
+- CRD on Media: books & movies.
+- Login and Authentication
+- Refresh Token fully working.
+
+Next: 
+Update media - books and movies. (Full CRUD working)
+
+Then:
+- big chunky: USER-specific Functionality
+- User info, logout, profile.
+- MyCollection - add media to Collection
+- UserMedia - update, add notes.
+
+After that:
+- Register User, Close Account, Update User details. (User CRUD, protected paths, admin controls.)
+- UI Updates
+- Database Migration files.
