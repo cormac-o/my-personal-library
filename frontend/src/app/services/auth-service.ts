@@ -33,4 +33,12 @@ export class AuthService {
     getAccessToken(){
         return this.accessToken;
     }
+
+    refreshToken() {
+        return this.http.post(
+            'http://localhost:5000/api/v1.0/auth/refresh',
+            {},
+            { withCredentials: true }
+        )
+    }
 }
