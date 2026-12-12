@@ -11,7 +11,7 @@ from blueprints.media.__init__ import media_bp
 
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, supports_credentials=True, origins=["http://localhost:4200"])
 
 # Load secret key from environment variable
 app.config['SECRET_KEY'] = os.getenv('secret_key')
