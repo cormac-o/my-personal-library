@@ -41,4 +41,15 @@ export class AuthService {
             { withCredentials: true, observe: 'response' }
         )
     }
+
+    initialiseAuthentication(){
+        this.refreshToken().subscribe({
+            next: (response: any) => {
+                this.setAccessToken(response.body.access_token);
+            },
+            error: () => {
+                this.logout();
+            }
+        })
+    }
 }

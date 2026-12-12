@@ -136,7 +136,15 @@ def logout(user_id):
         "DELETE FROM refresh_tokens WHERE user_id = :uid;"), {'uid': user_id}
     )
     db.session.commit()
-    return make_response(jsonify({'message': 'Logged Out Successfully'}), 200)
+
+    response = make_response(jsonify({'message': 'Logged Out Successfully'}), 200)
+
+    response.set_cookie(
+        'refresh_token',
+        ''
+    )
+
+    return response
 
 @auth_bp.route('/api/v1.0/register', methods=['POST'])
 def register():
