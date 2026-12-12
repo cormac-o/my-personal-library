@@ -38,10 +38,10 @@ def login():
         #Token Generation - Created Helper Function.
 
         now = datetime.now(timezone.utc)
-        access_expires = now + timedelta(minutes=15)
+        access_expires = now + timedelta(seconds=15)
         access_token = createToken(user.user_id, 'access', access_expires)
 
-        refresh_expires = now + timedelta(days=7)
+        refresh_expires = now + timedelta(minutes=10)
         refresh_token = createToken(user.user_id, 'refresh', refresh_expires)
 
         token_id = str(uuid.uuid4())
@@ -59,11 +59,22 @@ def login():
         )
         db.session.commit()
 
-        return make_response(jsonify({
+
+        response = make_response(jsonify({
             'message': 'Login successful',
-            'access_token': access_token,
-            'refresh_token': refresh_token
+            'access_token': access_token
         }), 200)
+
+        response.set_cookie(
+            'refresh_token',
+            refresh_token,
+            httponly=True, 
+            secure=False,
+            samesite='Lax',
+            path='/'
+        )
+
+        return response
     else:
         return make_response(jsonify({'message': 'Invalid Credentials'}), 401)
 
@@ -88,11 +99,14 @@ def refreshToken():
     if not refresh_token:
         return make_response(jsonify({'message': 'Missing Token'}), 401)
 
-    payload = jwt.decode(
-        refresh_token,
-        current_app.config['SECRET_KEY'],
-        algorithms=['HS256']
-    )
+    try:
+        payload = jwt.decode(
+            refresh_token,
+            current_app.config['SECRET_KEY'],
+            algorithms=['HS256']
+        )
+    except jwt.ExpiredSignatureError:
+        return make_response(jsonify({'message': 'Refresh Token Expired'}), 401)
 
     if payload['type'] != 'refresh':
         return make_response(jsonify({'message': 'Invalid Token Type'}), 401)
@@ -107,7 +121,7 @@ def refreshToken():
     if not result:
         return make_response(jsonify({'message': 'Invalid Token'}), 401)
 
-    expires = datetime.now(timezone.utc) + timedelta(minutes=15)
+    expires = datetime.now(timezone.utc) + timedelta(seconds=15)
     access_token = createToken(result.user_id, 'access', expires)
 
     return make_response(jsonify({

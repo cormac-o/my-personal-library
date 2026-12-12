@@ -12,11 +12,10 @@ export class AuthService {
     private accessToken: string | null = null;
     authenticated = signal(false);
 
-    //Login
     login(username: string, password:string){
         return this.http.post(
             'http://localhost:5000/api/v1.0/login',
-            { username, password }, { observe: 'response' }
+            { username, password }, { observe: 'response', withCredentials: true }
         )
     }
 
@@ -26,6 +25,7 @@ export class AuthService {
     }
 
     setAccessToken(token: string){
+        this.accessToken = "";
         this.accessToken = token;
         this.authenticated.set(true);
     }
@@ -38,7 +38,7 @@ export class AuthService {
         return this.http.post(
             'http://localhost:5000/api/v1.0/auth/refresh',
             {},
-            { withCredentials: true }
+            { withCredentials: true, observe: 'response' }
         )
     }
 }
