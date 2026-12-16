@@ -1,14 +1,30 @@
-<strong>navbar works!</strong>
-<button [routerLink]="['/landing']">
-    Landing
-</button>
-<button [routerLink]="['/books']">
-    Books
-</button>
-<button [routerLink]="['/movies']">
-    Movies
-</button>
-<button [routerLink]="['/media-form']">
-    Media-Form
-</button>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-branding">
+            <h1>
+                My Personal Media Library
+            </h1>
+            <button class="nav-btn" [routerLink]="['/landing']">
+                Landing
+            </button>
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn">
+                Login Placeholder
+            </button>
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn" [routerLink]="['/books']">
+                Books
+            </button>
+            <button class="nav-btn" [routerLink]="['/movies']">
+                Movies
+            </button>
+            <button class="nav-btn" [routerLink]="['/media-form']">
+                Media-Form
+            </button>
+        </div>
+    </div>
+</nav>
 
