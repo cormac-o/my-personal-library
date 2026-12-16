@@ -4,6 +4,9 @@
 @tailwind utilities;
 
 @layer components {
+    .app-background{
+        @apply min-h-screen flex items-center justify-center bg-slate-950 px-6;
+    }
     .btn {
         @apply px-6 py-3 bg-cyan-500;
         @apply hover:bg-cyan-600;
@@ -17,5 +20,21 @@
         @apply hover:bg-red-700;
         @apply text-white font-medium rounded-xl shadow-lg;
         @apply transition-all duration-200;
+    }
+
+    /* MEDIA COMPONENTS */
+    .media-container{
+        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+        @apply w-full max-w-7xl mx-auto gap-4 p-6; 
+        outline: 2px solid red;
+    }
+    .media-item{
+        @apply bg-slate-400 p-4 border rounded-lg shadow;
+    }
+    .media-img{
+        @apply w-full aspect-square object-cover rounded-lg;
+    }
+    .media-title{
+        @apply text-xl font-bold;
     }
 }
