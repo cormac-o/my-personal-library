@@ -20,8 +20,16 @@ export class AuthService {
     }
 
     logout(){
+
+        const headers = new HttpHeaders({
+            'x-access-token': this.accessToken || ''
+        })
+
         this.accessToken = null;
         this.authenticated.set(false);
+        return this.http.post(
+            'http://localhost:5000/api/v1.0/logout', { headers, observe: 'response'}
+        )
     }
 
     setAccessToken(token: string){

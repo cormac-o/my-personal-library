@@ -3,11 +3,10 @@
     <div class="nav-container">
         <div class="nav-branding">
             <h1>
-                My Personal Media Library
+                <button [routerLink]="['/landing']">
+                    My Personal Media Library
+                </button>
             </h1>
-            <button class="nav-btn" [routerLink]="['/landing']">
-                Landing
-            </button>
         </div>
         <div class="nav-links">
             <button class="nav-btn" [routerLink]="['/books']">
@@ -21,9 +20,21 @@
             </button>
         </div>
         <div class="nav-links">
-            <button class="nav-btn" [routerLink]="['/login']">
-                Login
-            </button>
+            @if (this.authService.authenticated()) {
+                <button class="nav-btn" [routerLink]="['/']"> <!-- PROFILE PLACEHOLDER -->
+                    Profile
+                </button>
+                <button class="nav-btn" [routerLink]="['/']"> <!-- MY COLLECTION PLACEHOLDER -->
+                    My Collection
+                </button>
+                <button class="nav-btn" (click)="this.authService.logout()">
+                    Logout
+                </button>
+            } @else {
+                <button class="nav-btn" [routerLink]="['/login']">
+                    Login
+                </button>
+            }
         </div>
     </div>
 </nav>
