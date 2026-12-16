@@ -5,7 +5,9 @@
 @layer components{
 
     .navbar{
-        @apply bg-slate-900 border-b border-slate-700 shadow-lg;
+        @apply bg-slate-900 border-b border-slate-700;
+        @apply sticky top-0 z-50;
+        @apply shadow-md shadow-black/50;
     }
     .nav-container{
         @apply max-w-7xl mx-auto px-6 py-4;
