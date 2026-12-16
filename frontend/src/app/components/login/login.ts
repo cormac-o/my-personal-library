@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import { AuthService } from '../../services/auth-service';
+import { Router } from '@angular/router'
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule],
@@ -12,7 +13,8 @@ import { AuthService } from '../../services/auth-service';
 export class Login {
 
   constructor(private formBuilder: FormBuilder,
-    private AuthService: AuthService){}
+    private AuthService: AuthService,
+    private router: Router){}
 
   loginForm: any;
 
@@ -31,6 +33,7 @@ export class Login {
       if(response.status === 200) {
         console.log(response.body.access_token);
         this.AuthService.setAccessToken(response.body.access_token);
+        this.router.navigate(['/'])
       }
     });
   }

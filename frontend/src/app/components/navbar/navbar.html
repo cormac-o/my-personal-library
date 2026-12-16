@@ -1,14 +1,41 @@
-<strong>navbar works!</strong>
-<button [routerLink]="['/landing']">
-    Landing
-</button>
-<button [routerLink]="['/books']">
-    Books
-</button>
-<button [routerLink]="['/movies']">
-    Movies
-</button>
-<button [routerLink]="['/media-form']">
-    Media-Form
-</button>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-branding">
+            <h1>
+                <button [routerLink]="['/landing']">
+                    My Personal Media Library
+                </button>
+            </h1>
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn" [routerLink]="['/books']">
+                Books
+            </button>
+            <button class="nav-btn" [routerLink]="['/movies']">
+                Movies
+            </button>
+            <button class="nav-btn" [routerLink]="['/media-form']">
+                Media-Form
+            </button>
+        </div>
+        <div class="nav-links">
+            @if (this.authService.authenticated()) {
+                <button class="nav-btn" [routerLink]="['/']"> <!-- PROFILE PLACEHOLDER -->
+                    Profile
+                </button>
+                <button class="nav-btn" [routerLink]="['/']"> <!-- MY COLLECTION PLACEHOLDER -->
+                    My Collection
+                </button>
+                <button class="nav-btn" (click)="this.authService.logout()">
+                    Logout
+                </button>
+            } @else {
+                <button class="nav-btn" [routerLink]="['/login']">
+                    Login
+                </button>
+            }
+        </div>
+    </div>
+</nav>
 
