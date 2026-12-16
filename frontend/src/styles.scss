@@ -4,8 +4,12 @@
 @tailwind utilities;
 
 @layer components {
+    /* GENERAL */
     .app-background{
-        @apply min-h-screen flex items-center justify-center bg-slate-950 px-6;
+        @apply min-h-screen bg-slate-950;
+    }
+    .app-content{
+        @apply flex items-center justify-center px-6
     }
     .btn {
         @apply px-6 py-3 bg-cyan-500;
@@ -21,6 +25,9 @@
         @apply text-white font-medium rounded-xl shadow-lg;
         @apply transition-all duration-200;
     }
+    .back-link{
+        @apply text-blue-500 hover:underline;
+    }
 
     /* MEDIA COMPONENTS */
     .media-container{
@@ -30,6 +37,7 @@
     }
     .media-item{
         @apply bg-slate-400 p-4 border rounded-lg shadow;
+        @apply cursor-pointer
     }
     .media-img{
         @apply w-full aspect-square object-cover rounded-lg;
@@ -37,4 +45,6 @@
     .media-title{
         @apply text-xl font-bold;
     }
+
+    /* */
 }

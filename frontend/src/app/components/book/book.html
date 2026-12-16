@@ -1,13 +1,15 @@
-<h1 class="text-3xl font-bold mb-6">{{ this.book_info().title }}</h1>
-
-<a href="/books" class="text-blue-500 hover:underline">Back to Books</a>
-
-<div class="p-4 border rounded-lg shadow">
-    <h3 class="text-xl font-bold">{{ this.book_info().title }}</h3>
-    <p>Author: {{ this.book_info().author }}</p>
-    <p>Year: {{ this.book_info().year }}</p>
-</div>
-
-<div class="p-4 border rounded-lg shadow">
-    <button class="btn-danger" (click)="this.deleteBook()">DELETE</button>
+<div class="app-background">
+    <a class="back-link" href="/books">Back to Books</a>
+    <div class="app-content">
+        <div media-container>
+            <div class="media-item">
+                <h3 class="media-title">{{ this.book_info().title }}</h3>
+                <p>Author: {{ this.book_info().author }}</p>
+                <p>Year: {{ this.book_info().year }}</p>
+            </div>
+            <div>
+                <button class="btn-danger" (click)="this.deleteBook()">DELETE</button>
+            </div>
+        </div>
+    </div>
 </div>

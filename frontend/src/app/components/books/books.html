@@ -1,5 +1,4 @@
-<div class="app-background">
-  <p>Length: {{ books_list().length }}</p>
+<div class="app-background app-content">
   <div class="media-container">
     @for (book of books_list(); track book.media_id) {
       <div class="media-item" [routerLink]="['/books', book.media_id]">
