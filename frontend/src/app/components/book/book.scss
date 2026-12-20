@@ -12,7 +12,17 @@
     .media-item-info-box{
         @apply w-full max-w-7xl mx-auto gap-1 p-6;
         @apply bg-slate-400 shadow;
-        outline: 2px solid red
+    }
+
+    .media-action-bar{
+        @apply grid grid-cols-4 xl:grid-cols-8;
+        @apply w-full max-w-7xl mx-auto gap-1 p-6; 
+    }
+    .media-action-back-nav{
+        @apply col-span-2 xl:col-span-4;
+    }
+    .media-action{
+        @apply col-span-1 xl:col-span-2;
     }
 
     .media-item-title{
@@ -47,12 +57,16 @@
         @apply order-2 xl:order-3
     }
 
-    .media-item-img{
+    .media-item-img-box{
         //1 column on mobile, 2 columns on desktop
         @apply col-span-1 xl:col-span-2;
 
         //On mobile: comes after smallInfo, before bigInfo
         //On desktop: comes last.
-        @apply order-4 xl:order-5
+        @apply order-4 xl:order-5;
+    }
+
+    .media-item-img{
+        @apply w-full h-full object-cover;
     }
 }
