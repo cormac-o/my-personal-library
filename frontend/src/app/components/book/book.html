@@ -1,15 +1,39 @@
 <div class="app-background">
-    <a class="back-link" href="/books">Back to Books</a>
-    <div class="app-content">
-        <div media-container>
-            <div class="media-item">
-                <h3 class="media-title">{{ this.book_info().title }}</h3>
-                <p>Author: {{ this.book_info().author }}</p>
-                <p>Year: {{ this.book_info().year }}</p>
-            </div>
-            <div>
-                <button class="btn-danger" (click)="this.deleteBook()">DELETE</button>
-            </div>
+
+<div class="media-item-container">
+    <div class="media-item-info-box media-item-title">
+        {{this.book_info().title}}
+    </div>
+    <div class="media-item-info-box media-item-small-info">
+        <div>
+            <p>
+                Author: {{this.book_info().author}}
+            </p>
+            <p>
+                Year: {{this.book_info().year}}
+            </p>
+        </div>
+        <div class="xl:hidden">
+            <p>
+                Country: {{this.book_info().country}}
+            </p>
+            <p>
+                Copies Sold: {{this.book_info().copies_sold}}
+            </p>
         </div>
     </div>
+    <div class="media-item-info-box media-item-collection">
+        <button class="btn-danger">
+            COLLECTION
+        </button>
+    </div>
+    <div class="media-item-info-box media-item-big-info">
+        <p>
+            Synopsis: {{this.book_info().synopsis}}
+        </p>
+    </div>
+    <div class="media-item-info-box media-item-img">
+        <img class="media-image" src="{{this.book_info().cover}}" alt="Book Cover Image">
+    </div>
+</div>
 </div>

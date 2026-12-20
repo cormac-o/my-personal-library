@@ -31,6 +31,7 @@ export class Book {
     this.webService.getOneBook(bookId).subscribe((response: any) => {
       this.book_info.set(response);
       console.log('Book Info: ', this.book_info());
+      this.placeholderCreation();
     });
   }
 
@@ -44,5 +45,15 @@ export class Book {
         this.router.navigate(['/books']);
       }
     })
+  }
+
+  placeholderCreation(){
+    this.book_info.update(book => ({
+      ...book,
+      synopsis: "Skibidi bibidi boo",
+      copies_sold: 500000,
+      country: "Ireland",
+      cover: "assets/img-placeholder.png"
+    }))
   }
 }

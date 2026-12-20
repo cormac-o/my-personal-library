@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components{
+
+    .media-item-container{
+        @apply grid grid-cols-2 xl:grid-cols-4;
+        @apply w-full max-w-7xl mx-auto gap-1 p-6; 
+        outline: 2px solid red
+    }
+    .media-item-info-box{
+        @apply w-full max-w-7xl mx-auto gap-1 p-6;
+        @apply bg-slate-400 shadow;
+        outline: 2px solid red
+    }
+
+    .media-item-title{
+        //1 column on mobile 2 columns on desktop
+        @apply col-span-1 xl:col-span-2;
+
+        //Always comes first.
+        @apply order-1
+    }
+
+    .media-item-small-info{
+        //1 column on mobile and desktop
+        @apply col-span-1;
+
+        //On mobile: comes after collection
+        @apply order-3 xl:order-2
+    }
+
+    .media-item-big-info{
+        //2 columns on mobile, 2 columns on desktop
+        @apply col-span-2;
+
+        //On mobile: comes after everything, desktop: comes before image
+        @apply order-5 xl:order-4
+    }
+
+    .media-item-collection{
+        //1 column on mobile and desktop
+        @apply col-span-1;
+
+        //On mobile: comes after small info
+        @apply order-2 xl:order-3
+    }
+
+    .media-item-img{
+        //1 column on mobile, 2 columns on desktop
+        @apply col-span-1 xl:col-span-2;
+
+        //On mobile: comes after smallInfo, before bigInfo
+        //On desktop: comes last.
+        @apply order-4 xl:order-5
+    }
+}
